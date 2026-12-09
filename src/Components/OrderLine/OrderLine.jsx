@@ -1,7 +1,6 @@
-export default function OrderLine({ line, onRemoveOrder, onIncreaseQuantity, onDecreaseQuantity }) {
-  const addOnsTotal = line.addOns.reduce((sum, addOn) => sum + addOn.price, 0);
+import { getLineTotal } from "../../Utilities/helper";
 
-  const totalPrice = (line.price + addOnsTotal) * line.quantity;
+export default function OrderLine({ line, onRemoveOrder, onIncreaseQuantity, onDecreaseQuantity }) {
 
   return (
     <div>
@@ -14,7 +13,7 @@ export default function OrderLine({ line, onRemoveOrder, onIncreaseQuantity, onD
       </div>
       <span>Sugar: {line.sugar}</span>
 
-      <span>Total: {totalPrice}</span>
+      <span>Total: {getLineTotal(line)}</span>
 
       <span>Add Ons</span>
       <ul>
