@@ -1,7 +1,17 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import OrderLine from "../../Components/OrderLine/OrderLine.jsx";
 
-export default function OrderPanel({ order, onRemoveOrder, onIncreaseQuantity, onDecreaseQuantity }) {
+export default function OrderPanel({
+  order,
+  onRemoveOrder,
+  onIncreaseQuantity,
+  onDecreaseQuantity,
+  orderType,
+  onOrderTypeChange,
+}) {
+
+  const navigate = useNavigate();
+
   return (
     <>
       {order.length === 0 ? (
@@ -18,12 +28,12 @@ export default function OrderPanel({ order, onRemoveOrder, onIncreaseQuantity, o
         ))
       )}
 
+      <button onClick={() => onOrderTypeChange("dine-in")}>Dine-in</button>
+      <button onClick={() => onOrderTypeChange("take-out")}>Take-out</button>
+
+      <button onClick={() => navigate("/receipt")} disabled={orderType === null || order.length === 0}>Place Order</button>
+
       <Link to="/menu">Choose More</Link>
     </>
   );
 }
-
-//1. Ipasa rito ang order, onRemoveOrder, onIncreaseQuantity, at onDecreaseQuantity bilang props sa OrderPanel component.
-//2. Icheck muna if may laman ang order, if wala idisplay no order yet.
-//3. If meron i map ang order, at ipasa sa OrderLine ang mga functions na andito sa OrderPanel para magamit niya, pati na rin ang object na id-display niya.
-//4. Gawan ng link na Choose More na babalik sa menu
