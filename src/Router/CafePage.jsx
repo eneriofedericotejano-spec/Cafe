@@ -1,12 +1,14 @@
 import MenuList from "../Pages/MenuList/MenuList.jsx";
 import OrderPanel from "../Pages/Order/OrderPanel.jsx";
 import ItemDetails from "../Components/Modal/ItemDetails.jsx";
+import Receipt from "../Pages/Receipt/Receipt.jsx";
 import coffeeMenu from "../Data/MenuData.js";
 import { Routes, Route, Navigate } from "react-router";
 import { useState } from "react";
 
 export default function CafePage() {
   const [order, setOrder] = useState([]);
+  const [orderType, setOrderType] = useState(null);
 
   // Dinadagdagan ng 1 ang quantity ng isang line.
   // Ipinapasa sa OrderPanel bilang onIncreaseQuantity (+ button). Tapos ipapasa ulit sa OrderLine.
@@ -74,9 +76,12 @@ export default function CafePage() {
             onRemoveOrder={handleRemoveOrder}
             onIncreaseQuantity={handleIncreaseQuantity}
             onDecreaseQuantity={handleDecreaseQuantity}
+            orderType={orderType}
+            onOrderTypeChange={setOrderType}
           />
         }
       />
+      <Route path="/receipt" element={<Receipt order={order} orderType={orderType} />} />
     </Routes>
   );
 }
